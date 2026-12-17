@@ -5,7 +5,7 @@
 
 ## 완료한 준비 작업
 
-- 저장소 상태: 로컬 Git 저장소 `master`, 아직 커밋 없음, 원격 미설정. 인증된 GitHub 계정에서 이름이 MathForge인 저장소를 확인하지 못했다.
+- 저장소 상태: 로컬 Git 저장소 `master`, 준비 커밋 `f57ab0f1e83b33a2a46d5596738a85317b9e36c1`, 원격 미설정. 인증된 GitHub 계정에서 이름이 MathForge인 저장소를 확인하지 못했다.
 - 공개 파일 점검: 코드·문서·설정에서 흔한 토큰, 개인 키, 비밀번호 패턴을 검색했으며 발견하지 못했다. 프로젝트 문서에서 사용자 프로필·로컬 경로 패턴도 검색했으며 발견하지 못했다. `node_modules/`, `dist/`, `.playwright-cli/`, 실험용 `output/`, 환경 파일을 `.gitignore`에서 제외한다.
 - 개인정보: 앱은 로그인·서버 저장소 없이 학습 기록을 브라우저 IndexedDB에 보관하고, 테마 설정을 localStorage에 저장한다. 문항 생성 과정의 외부 API 호출은 Phase 4 브라우저 관측에서 0건이었다.
 - 의존성: 설치된 100개 패키지 manifest의 라이선스 표기를 확인했다(MIT 82, ISC 5, Apache-2.0 3, BSD-3-Clause 1, CC-BY-4.0 1). 설치 트리 범위의 패키지 manifest에서 라이선스 메타데이터 누락은 0개였다. 최종 공개 시 lockfile 및 각 배포물의 고지 의무를 다시 확인해야 한다.
@@ -26,7 +26,7 @@ Pages workflow는 `main` 또는 `master` 브랜치 push 후 체크와 빌드를 
 | GitHub 원격 URL | 없음 |
 | 저장소 공개 여부 | 미생성, 승인 대기 |
 | 공개 URL | 없음 |
-| 공개 배포 commit SHA | 없음 |
+| 공개 배포 commit SHA | 없음 (원격 승인 전 로컬 준비 commit: `f57ab0f1e83b33a2a46d5596738a85317b9e36c1`) |
 | CI/CD 실행 | 원격 workflow 미실행 |
 | 실제 공개 서비스 검증 | 미실행 |
 
