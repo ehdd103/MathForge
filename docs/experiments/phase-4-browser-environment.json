@@ -1,0 +1,35 @@
+{
+  "recordType": "browser-environment",
+  "date": "2026-12-14",
+  "browser": "Chromium HeadlessChrome/158.0.0.0 controlled by Playwright CLI",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "hardwareConcurrency": 12,
+  "navigatorDeviceMemoryGiB": 16,
+  "engineMeasurementOrigin": "Vite development server http://127.0.0.1:4176; modules loaded once before warmup, generation loop runs inside the browser main thread",
+  "pagesBuildOrigin": "Static GitHub Pages base path /MathForge/ served locally from output/playwright/phase-4/MathForge",
+  "initialColdNavigationMs": {
+    "responseStart": 26.6,
+    "domContentLoaded": 933.6,
+    "load": 933.9,
+    "navigationTransferBytes": 1082
+  },
+  "cacheDisabledReloads": [
+    { "responseStart": 96.0, "domContentLoaded": 409.9, "load": 410.3, "resourceTransferBytes": 649454, "resourceDecodedBytes": 648554, "resourceCount": 3, "heapBytes": 11535638 },
+    { "responseStart": 26.2, "domContentLoaded": 318.6, "load": 319.0, "resourceTransferBytes": 649454, "resourceDecodedBytes": 648554, "resourceCount": 3, "heapBytes": 13634592 },
+    { "responseStart": 89.9, "domContentLoaded": 304.6, "load": 305.7, "resourceTransferBytes": 649454, "resourceDecodedBytes": 648554, "resourceCount": 3, "heapBytes": 11335440 },
+    { "responseStart": 39.3, "domContentLoaded": 179.7, "load": 180.0, "resourceTransferBytes": 649454, "resourceDecodedBytes": 648554, "resourceCount": 3, "heapBytes": 13296078 },
+    { "responseStart": 19.0, "domContentLoaded": 178.4, "load": 179.0, "resourceTransferBytes": 649454, "resourceDecodedBytes": 648554, "resourceCount": 3, "heapBytes": 14468573 }
+  ],
+  "pagesUiBatch": {
+    "topic": "text-bow",
+    "difficulty": "도전",
+    "count": 12,
+    "seedPattern": "phase4-ui-{0..4}",
+    "clickToInteractiveMs": [84.5, 38.4, 24.2, 30.2, 24.1],
+    "observedLongTasks": 0,
+    "visibleQuestionCount": 12
+  },
+  "responsesAbove399": 0,
+  "externalRequests": [],
+  "notes": "첫 프로덕션 내비게이션은 첫 브라우저 실행 시 기록한 값이다. 다음 5회는 Playwright route interception으로 캐시를 비우고 매번 자산을 다시 받았다. GitHub Pages CDN의 실제 압축/지연은 측정하지 않았다."
+}
