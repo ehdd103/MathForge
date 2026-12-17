@@ -44,6 +44,14 @@ Playwright가 제어하는 Chromium에서 `https://ehdd103.github.io/MathForge/`
 - 브라우저 console: 오류 0, 경고 0. 관측한 외부 origin 리소스 0개. HTML·앱 JS·KaTeX JS·CSS·favicon은 Pages 도메인에서 로드됐다.
 - 새로고침으로 `#generate` 상태에서 앱이 다시 로드되고 브라우저 저장 기록이 복원되는 것을 확인했다.
 
+## 공개 후 가독성 보완
+
+2026-12-17 사용자 화면 의견에 따라 8~13px로 지정되어 있던 작은 UI 문구를 14~15px로 키웠다. 성취기준 표기 `12인수01-02` 배지, 설명·입력 라벨·문항 메타 정보도 함께 커졌다. 주요 앱 페이지 폭은 1120px에서 1200px로 넓혔으며, 모바일 탐색 메뉴는 13px 글자와 간격 조정으로 390px 화면에 모두 표시되도록 했다.
+
+- Pages production base와 동일한 빌드에서 TypeScript 검사 및 빌드 성공. 회귀 테스트 5개 파일·40개 통과, 전체 70개 생성 코호트에서 생성·검증 실패 0.
+- Playwright 화면 점검: 1920px 데스크톱, 390px 모바일 문서 폭 390px, 메뉴 scrollWidth와 표시 너비 모두 364px. 콘솔 오류·경고 0.
+- 수정 화면 증거: [데스크톱](experiments/phase-5/ui-readability-desktop.png), [모바일](experiments/phase-5/ui-readability-mobile.png).
+
 ## 한계와 완료 판정
 
 지원 성취기준은 인공지능 수학 전체가 아닌 구현된 일부 요소에 한정된다. 난이도는 교사·학생 평가로 보정되지 않은 규칙 기반 추정치다. 교사 검토와 학생 사용 평가는 수행되지 않았다. 본 Phase는 배포 및 기술적 동작 검증 완료로 판정하며, 이를 교육 효과 검증으로 해석하지 않는다.
