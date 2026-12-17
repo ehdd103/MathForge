@@ -1,39 +1,51 @@
 # MathForge Phase 5 — 공개 배포 상태
 
 작성일: 2026-12-17  
-상태: 공개 저장소 생성·라이선스 미부여 공개 승인을 받아 배포 진행 중.
+상태: 공개 배포·CI/CD·브라우저 검증 완료. Phase 6 진입 가능.
 
-## 완료한 준비 작업
-
-- 저장소 상태: 로컬 Git 저장소 `master`, 준비 커밋 `f57ab0f1e83b33a2a46d5596738a85317b9e36c1`, 원격 미설정. 인증된 GitHub 계정에서 이름이 MathForge인 저장소를 확인하지 못했다.
-- 공개 파일 점검: 코드·문서·설정에서 흔한 토큰, 개인 키, 비밀번호 패턴을 검색했으며 발견하지 못했다. 프로젝트 문서에서 사용자 프로필·로컬 경로 패턴도 검색했으며 발견하지 못했다. `node_modules/`, `dist/`, `.playwright-cli/`, 실험용 `output/`, 환경 파일을 `.gitignore`에서 제외한다.
-- 개인정보: 앱은 로그인·서버 저장소 없이 학습 기록을 브라우저 IndexedDB에 보관하고, 테마 설정을 localStorage에 저장한다. 문항 생성 과정의 외부 API 호출은 Phase 4 브라우저 관측에서 0건이었다.
-- 의존성: 설치된 100개 패키지 manifest의 라이선스 표기를 확인했다(MIT 82, ISC 5, Apache-2.0 3, BSD-3-Clause 1, CC-BY-4.0 1). 설치 트리 범위의 패키지 manifest에서 라이선스 메타데이터 누락은 0개였다. 최종 공개 시 lockfile 및 각 배포물의 고지 의무를 다시 확인해야 한다.
-- 프로젝트 자체 라이선스: 사용자가 라이선스 미부여 상태(기본 권리 유보)로 공개하는 것을 승인했다. `LICENSE`를 추가하지 않았고 README에서 재사용 허가가 부여되지 않았음을 알린다.
-- CI/CD: GitHub Actions 검증과 Pages workflow가 존재한다. 검증 workflow Node 버전을 배포 workflow와 동일하게 24로 맞췄고, Pages workflow에 `actions/configure-pages@v5` 초기화 단계를 추가했다. 실제 GitHub 실행은 원격 저장소가 없어 아직 확인할 수 없다.
-- README와 공개 제외 규칙을 추가했다. 기능 코드 변경은 없다.
-
-## 로컬 검증
-
-Phase 5 변경 후 `npm run check`는 종료 코드 0으로 통과했다. TypeScript 검사 성공, Vitest 5개 파일·40개 테스트 통과, 실험 70개 코호트·700,000회 요청/생성, 요청 실패 0·검증 실패 0을 기록했다. `$env:GITHUB_ACTIONS='true'; npm run build`도 종료 코드 0으로 완료했고 `/MathForge/` base를 사용하는 Pages 산출물을 생성했다. 빌드 출력 기준 앱 JS 316.95 kB (gzip 98.20 kB), KaTeX JS 261.80 kB (gzip 77.87 kB), CSS 69.81 kB (gzip 16.52 kB)다.
-
-Pages workflow는 `main` 또는 `master` 브랜치 push 후 체크와 빌드를 수행하고, 성공하면 Pages artifact를 배포한다. YAML 파일과 로컬 빌드는 확인했으나 GitHub hosted runner, repository Pages 설정 및 원격 workflow 실행은 원격 저장소가 없어 확인할 수 없었다.
-
-## 배포 정보
+## 공개 배포 결과
 
 | 항목 | 결과 |
 |---|---|
-| GitHub 원격 URL | 생성 진행 중 |
-| 저장소 공개 여부 | 생성 승인 완료, 생성·push 진행 중 |
-| 공개 URL | 없음 |
-| 공개 배포 commit SHA | 없음 (원격 승인 전 로컬 준비 commit: `f57ab0f1e83b33a2a46d5596738a85317b9e36c1`) |
-| CI/CD 실행 | 원격 workflow 미실행 |
-| 실제 공개 서비스 검증 | 미실행 |
+| 공개 저장소 | [ehdd103/MathForge](https://github.com/ehdd103/MathForge) |
+| 공개 URL | [https://ehdd103.github.io/MathForge/](https://ehdd103.github.io/MathForge/) |
+| 공개 기본 브랜치 | `master` |
+| 최초 Pages 배포 성공 commit | `aaa5f3e75f5d36901857f64cbb8cc2d5f41bc05e` |
+| 검증 workflow | [run 50002964424 — 성공](https://github.com/ehdd103/MathForge/actions/runs/50002964424) |
+| Pages workflow | [run 50002964464 — 재실행 성공](https://github.com/ehdd103/MathForge/actions/runs/50002964464) |
+| Pages 설정 | `build_type=workflow`, HTTPS 적용 |
+| 프로젝트 라이선스 | 사용자가 무라이선스(기본 권리 유보) 공개를 선택. `LICENSE` 없음 |
 
-## 공개 배포 후 남은 검증
+## 공개 파일·개인정보·의존성 점검
 
-1. 초기 commit을 push한 뒤 GitHub Actions/Pages 실행 결과와 실제 공개 URL 확인
-2. 실제 공개 URL에서 생성·채점·IndexedDB 저장/복원·시험지 인쇄·모바일·새로고침·콘솔·네트워크 검사
+- 최초 push 전 공개 후보 80개 파일을 확인했다. 흔한 access token, 개인 키, 비밀번호, 이메일 주소, 사용자 프로필, 로컬 경로 패턴은 staged 파일에서 발견되지 않았다.
+- `.gitignore`는 `node_modules/`, `dist/`, `.playwright-cli/`, 실험 산출물 `output/`, 환경 파일을 공개 후보에서 제외한다. `docs/experiments/`의 계획된 재현 원자료는 보존한다.
+- Git commit에는 개인 이메일 대신 계정의 GitHub noreply 주소를 사용했다.
+- 학습 기록은 브라우저 IndexedDB, 테마는 localStorage에 남는다. 로그인이나 서버 저장은 없다. 생성·채점 과정에서 외부 API를 사용하지 않는다.
+- 설치된 100개 package manifest의 라이선스 표기: MIT 82, ISC 5, Apache-2.0 3, BSD-3-Clause 1, CC-BY-4.0 1. manifest 메타데이터 누락은 0개였다. 각 배포물의 고지 의무는 의존성 업데이트 때 다시 확인한다.
+- 저장소 공개는 사용자가 승인했고, 프로젝트 자체 라이선스를 부여하지 않는 선택도 승인했다. README에 코드 재사용 허가가 부여되지 않았음을 명시했다.
 
-교육과정 지원은 일부 성취기준 범위이며 전체 교육과정 지원을 의미하지 않는다. 난이도는 보정되지 않은 규칙 기반 추정치다. 교사 검토 및 학생 사용 평가가 완료된 것으로 표시하지 않는다.
+## CI/CD와 로컬 빌드
 
+- `npm run check`: GitHub Actions 성공. 타입 검사, Vitest 5개 파일·40개 테스트, 14×5 생성 실험 70개 코호트·700,000회 요청/생성 완료. 요청 실패 0, 검증 실패 0.
+- GitHub Pages workflow: 초기 실행은 저장소 Pages 사이트가 비활성화되어 `configure-pages` 단계에서 실패했다. Pages REST API에서 workflow 배포를 설정하고 같은 workflow를 재실행해 성공했다.
+- 배포 workflow는 `actions/configure-pages@v5` → npm 설치·검사·빌드 → Pages artifact 업로드·배포로 동작한다. 두 workflow에서 Node.js 24를 사용한다.
+- `GITHUB_ACTIONS=true npm run build`: 종료 코드 0, `/MathForge/` base 적용. 앱 JS 316.95 kB (gzip 98.20 kB), KaTeX JS 261.80 kB (gzip 77.87 kB), CSS 69.81 kB (gzip 16.52 kB).
+
+## 실제 공개 URL 브라우저 검증
+
+Playwright가 제어하는 Chromium에서 `https://ehdd103.github.io/MathForge/`를 열어 아래 흐름을 실행했다.
+
+- 홈과 `#generate`, `#exam`, `#stats` 메뉴 이동 및 GitHub Pages 하위 경로 리소스 로딩 확인.
+- 문항 생성 후 Seed 재현을 실행했다. 화면에 `재현 확인: 1개 문항의 fingerprint가 모두 같습니다.`가 표시됐다.
+- 객관식 답을 제출해 정오답, 정답 및 단계별 해설 표시를 확인했다. 2회 제출 기록이 IndexedDB에 저장됐고 새로고침 후 통계 페이지에서 2건이 복원됐다. 오답 노트에서도 오답 문항이 보였다.
+- 10문항 시험지 생성 후 PDF 저장을 확인했다. 결과 파일은 [public-exam-sample.pdf](experiments/phase-5/public-exam-sample.pdf)이며 263,624 bytes다. 모바일 화면 증거는 [mobile-exam-preview.png](experiments/phase-5/mobile-exam-preview.png)다.
+- 390×844 viewport에서 문서 너비가 390px로 유지되어 가로 넘침이 없었다. 어두운 테마에서도 문서 너비가 동일하게 유지됐다.
+- 브라우저 console: 오류 0, 경고 0. 관측한 외부 origin 리소스 0개. HTML·앱 JS·KaTeX JS·CSS·favicon은 Pages 도메인에서 로드됐다.
+- 새로고침으로 `#generate` 상태에서 앱이 다시 로드되고 브라우저 저장 기록이 복원되는 것을 확인했다.
+
+## 한계와 완료 판정
+
+지원 성취기준은 인공지능 수학 전체가 아닌 구현된 일부 요소에 한정된다. 난이도는 교사·학생 평가로 보정되지 않은 규칙 기반 추정치다. 교사 검토와 학생 사용 평가는 수행되지 않았다. 본 Phase는 배포 및 기술적 동작 검증 완료로 판정하며, 이를 교육 효과 검증으로 해석하지 않는다.
+
+**Phase 5 완료. Phase 6 진입 가능.**
